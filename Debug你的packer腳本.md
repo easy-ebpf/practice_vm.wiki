@@ -6,7 +6,7 @@
 
 
 # SSH Debug
-- 建議使用qemu，然後把headless選項改true。
+- 建議使用qemu的source，然後把headless選項改true。
 - 它會自己開一個vnc，然後在你指令執行的下方給你port跟vnc密碼，你只要用個VNC client連進去，然後打密碼就可以。
 - vnc host記得設成你有連線的介面的ip:
   - e.g. 如果你有用VPN連線到你的機器，就要用你機器在VPN界面上取得的IP(假設是`192.168.x.x`)。
