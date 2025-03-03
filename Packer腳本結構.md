@@ -8,35 +8,28 @@
 ```hcl
 packer {
     required_plugins {
-        qemu = {
+        virtualbox = {
             version = "~> 1"
-            source  = "github.com/hashicorp/qemu"
+            source  = "github.com/hashicorp/virtualbox"
         }
     }
 }
 
-source "qemu" "practice-vm" {
+source "virtualbox-iso" "practice-vm" {
+    vm_name = "practice-vm"
+    guest_os_type = "Ubuntu_64"
+    hard_drive_discard = true
+    format = "ova"
     iso_url = "https://releases.ubuntu.com/noble/ubuntu-24.04.2-live-server-amd64.iso"
     iso_checksum            = "file:https://releases.ubuntu.com/noble/SHA256SUMS"
-    disk_size = "10000M"
-    memory = "4096"
-    cores = 2
-    threads = 2
     output_directory = "build"
-    format = "qcow2"
-    vm_name = "practice-vm"
-    net_device        = "virtio-net"
-    disk_interface    = "virtio"
     headless = true
-    vnc_bind_address = "0.0.0.0"
-    vnc_use_password = true
-    accelerator       = "kvm"
-    boot_wait         = "10s"
-    http_directory = "cloud-init"
-    boot_steps = [
-        ["<wait>e", "Wait for GRUB menu, and enter command edit mode."],
-        ["<wait><down><down><down><end><left><left><left><left> autoinstall ip=dhcp cloud-config-url=http://{{.HTTPIP}}:{{.HTTPPort}}/autoinstall.yaml<wait><f10><wait>", "Enter the command to bootstrap the autoinstall.yaml"]
+    memory = 4096
+    cpus = 4
+    vboxmanage = [
+        ["modifyvm", "{{.Name}}", "--vram", "128"]
     ]
+    vrdp_bind_address = "0.0.0.0"
     communicator = "ssh"
     ssh_pty = true
     ssh_username = "ubuntu"
@@ -44,10 +37,15 @@ source "qemu" "practice-vm" {
     ssh_timeout = "10h"
     shutdown_command  = "echo 'ubuntu' | sudo -S shutdown -P now"
     shutdown_timeout = "10h"
+    http_directory = "cloud-init"
+    boot_command = [
+        "<wait>e",
+        "<wait><down><down><down><end><left><left><left><left> autoinstall ip=dhcp cloud-config-url=http://{{.HTTPIP}}:{{.HTTPPort}}/autoinstall.yaml<wait><f10><wait>"
+    ]
 }
 
 build {
-    sources = ["sources.qemu.practice-vm"]
+    sources = ["sources.virtualbox-iso.practice-vm"]
 
     # Setup for development
     provisioner "shell" {
