@@ -89,7 +89,7 @@ build {
 - 從這個例子中可以看到，所謂`boot_command`基本上就是按鍵的順序，只是packer幫你按而己。但因為開機流程未必每一家的都相同，所以不同ISO可能需要的`boot_command`都會不同。(所以才會在開機的時候就直接修改開機指令，直接載入autoinstall.yaml)
 - 另外，下面的`provisioner`在這個例子中是重開之後有了ssh才有辦法執行的，不然他就會build失敗，還會把你的半成品刪掉。
 - 其它的就多看官方文件吧，但官方文件有時也滿坑的，欄位更新也未必會更新文件。
-- 這個例子中用到的文件: https://developer.hashicorp.com/packer/integrations/hashicorp/qemu/latest/components/builder/qemu
+- 這個例子中用到的文件: https://developer.hashicorp.com/packer/integrations/hashicorp/virtualbox/latest/components/builder/iso
 
 
 # VM最佳化策略
