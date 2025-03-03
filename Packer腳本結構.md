@@ -92,3 +92,10 @@ build {
 - 另外，下面的`provisioner`在這個例子中是重開之後有了ssh才有辦法執行的，不然他就會build失敗，還會把你的半成品刪掉。
 - 其它的就多看官方文件吧，但官方文件有時也滿坑的，欄位更新也未必會更新文件。
 - 這個例子中用到的文件: https://developer.hashicorp.com/packer/integrations/hashicorp/qemu/latest/components/builder/qemu
+
+
+# VM最佳化策略
+- 基本上就是希望他用多少空間，虛擬硬碟就占多少實際大小，不要40G虛擬硬碟只吃了一半，結果虛擬硬碟檔案就用了40G。
+- 策略其實就幾種，可以參考上面範例`provisioner`中的策略一起隨機應變，因為不同provider可能未必可以用相同策略。(e.g. Virtualbox可用的Qemu未必會很有效)
+  - 清系統。e.g. 清`apt-get`不用的package, cache跟系統的log。
+  - 清完就是要把這個縮小的大小反應到實際硬碟檔案大小上。e.g. Virtualbox有一個參數可以在你`fstrim`時，自動縮小硬碟到必要大小的功能(你後續要用他還是可以自動擴大)，所以在範例中才會對root進行`fstrim`。
