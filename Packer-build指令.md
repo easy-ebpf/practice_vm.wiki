@@ -1,11 +1,11 @@
 - 安裝需要的extension:
 ```shell
-packer init <你的腳本>
+packer init <你的腳本檔案>
 ```
 
 - 驗證你的packer腳本是否有語法錯誤。
 ```shell
-packer validate <你的腳本>
+packer validate <你的腳本檔案>
 ```
 
 - Build你的腳本中的特定source(不指定就會全都編譯)
