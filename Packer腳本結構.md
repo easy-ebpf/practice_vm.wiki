@@ -96,4 +96,6 @@ build {
 - 基本上就是希望他用多少空間，虛擬硬碟就占多少實際大小，不要40G虛擬硬碟只吃了一半，結果虛擬硬碟檔案就用了40G。
 - 策略其實就幾種，可以參考上面範例`provisioner`中的策略一起隨機應變，因為不同provider可能未必可以用相同策略。(e.g. Virtualbox可用的Qemu未必會很有效)
   - 清系統。e.g. 清`apt-get`不用的package, cache跟系統的log。
-  - 清完就是要把這個縮小的大小反應到實際硬碟檔案大小上。e.g. Virtualbox有一個參數可以在你`fstrim`時，自動縮小硬碟到必要大小的功能(你後續要用他還是可以自動擴大)，所以在範例中才會對root進行`fstrim`。
+  - 清完就是要把這個縮小的大小反應到實際硬碟檔案大小上。
+    - e.g. Virtualbox有一個參數可以在你`fstrim`時，自動縮小硬碟到必要大小的功能(你後續要用他還是可以自動擴大)，所以在範例中才會對root進行`fstrim`。
+    - 也有的做法是在硬碟中寫0，標記出實際上未使用的空間，詳見: https://manpages.ubuntu.com/manpages/trusty/man8/zerofree.8.html
